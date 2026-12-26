@@ -8,7 +8,7 @@ from typing import Any
 
 def render_run_report(events: list[dict[str, Any]], output: str | Path) -> Path:
     target = Path(output)
-    finished = next((event for event in reversed(events) if event.get("event") == "run_finished"), {})
+    finished: dict[str, Any] = next((event for event in reversed(events) if event.get("event") == "run_finished"), {})
     summary = finished.get("summary", {})
     budget = finished.get("budget", {}).get("usage", {})
     cards = {
